@@ -4,7 +4,21 @@
 
 Build a new RAG-based agent for a completely different knowledge base than the current fitness/nutrition project. Your agent must ingest domain-specific documents, retrieve relevant context, generate answers, evaluate search quality, evaluate answer quality, and use LangGraph retry logic when quality falls below defined thresholds.
 
-Each student must use their assigned use case from the table at the end of this document.
+Each student must build the project assigned to them in the [Student Project Assignment](#student-project-assignment) table at the end of this document.
+
+## Project Scope: Backend Only
+
+Follow the same pattern as this repository for your assigned project:
+
+```text
+Documents -> Chunking -> Embeddings -> FAISS Vector Store -> LangGraph (Retrieve -> Generate) -> Answer With Sources
+```
+
+- Build the backend RAG application only: the `app/` package, run from the terminal with `python app/ingest.py <strategy>` and `python -m app.main`.
+- A Streamlit UI (`streamlit_app.py`) is not required and earns no marks.
+- Deployment (Railway, `Procfile`, `railway.json`, `start.sh`) is not required and earns no marks.
+
+Spend your time on the knowledge base, retrieval quality, evaluation, and retry logic.
 
 ## Learning Outcomes
 
@@ -258,7 +272,43 @@ project/
 | Test set and final report quality | 10 |
 | Total | 100 |
 
-## Student Use Case Assignment
+## Student Project Assignment
+
+Each student has a unique project. Find your row by the part of your email address before the `@`.
+
+The knowledge base column lists the kind of documents to collect. You may use the equivalent official documents for your own country, but the project domain must stay as assigned. Use only publicly available documents.
+
+| # | Student (email username) | Assigned Project | Knowledge Base To Build | Why RAG Fits |
+| ---: | --- | --- | --- | --- |
+| 1 | vinayagasush3 | Income tax filing and deductions assistant | Official tax return instructions, deduction and exemption guides, tax department FAQs and circulars | Limits and rules change every year, so answers must quote the current section instead of the model's memory |
+| 2 | nandhini.it31 | Medication information leaflet assistant | Patient information leaflets or drug labels for 10+ common medicines, an essential medicines list | Dosage, side-effect, and interaction facts must come directly from the approved leaflet |
+| 3 | jyotisinha0526 | Traffic rules and motor vehicle law assistant | Motor vehicle act and rules, driving licence handbook, traffic fine schedules | Penalties and licence rules are exact legal values spread across long documents |
+| 4 | manazir007 | Building code and fire safety compliance assistant | Building code extracts, fire safety norms, local building bye-laws | Compliance questions need clause-level citations from dense technical standards |
+| 5 | Johnfelix.yesuraj | Consumer rights and grievance redressal assistant | Consumer protection act, complaint filing guides, consumer commission FAQs, e-commerce consumer rules | Users need procedures, time limits, and fees grounded in the act |
+| 6 | ashokjadhav7219 | Data privacy regulation assistant | GDPR text, India's Digital Personal Data Protection Act 2023, regulator guidance notes | The answer depends on the exact article and on which law applies |
+| 7 | prd140622 | Visa and immigration requirements assistant | Official visa category guides, document checklists, fee and processing-time notices for 3+ countries | Requirements differ by country and visa type, so retrieval must pick the right source |
+| 8 | mdahteshamcvrce | First aid and emergency response assistant | Red Cross or WHO first aid manuals, CPR guides, guides for burns, bleeding, and choking | Safety-critical steps must be returned in the correct order from a trusted manual |
+| 9 | vivekhire | Labour law and employee rights assistant | Labour acts or codes on wages, provident fund, gratuity, maternity benefit, and working hours | Entitlements depend on exact statutory thresholds and eligibility conditions |
+| 10 | manisha.shegade | Patent and trademark filing assistant | Patent office manual, trademark filing guidelines, fee schedules, WIPO guides | Procedures, forms, deadlines, and fees live in long official manuals |
+| 11 | bhupendernegi17 | Startup incorporation and compliance assistant | Company registration guides, startup recognition scheme documents, GST registration and annual filing checklists | Founders ask multi-step "what do I file and when" questions that span several sources |
+| 12 | barnalibiswal17 | Airline passenger rights and baggage policy assistant | Aviation regulator passenger charter, conditions of carriage and baggage rules from 3+ airlines | Refund, delay compensation, and baggage limits vary by airline, so answers need source attribution |
+| 13 | sagarkhanindia | SRE incident runbook and postmortem assistant | Public incident postmortems, on-call runbooks, Google SRE book chapters, Kubernetes troubleshooting docs | Engineers need the specific fix steps and past-incident precedents, not generic advice |
+| 14 | abt.raja | Constitution and right-to-information assistant | Constitution text (fundamental rights, duties, directive principles), RTI act, RTI filing guides | Answers must cite the exact article or section |
+| 15 | bejoysk | Competitive exam notification and syllabus assistant | Official notifications, syllabus, eligibility rules, and FAQs for 2-3 exams | Eligibility, age limits, dates, and exam patterns change each cycle and differ across exams |
+| 16 | surajshetty5552 | Annual report and financial filings assistant | Annual reports or 10-K filings of 3 listed companies in the same sector | Figures and management commentary are buried in 200+ page filings and need page-level citations |
+| 17 | ada.explore.learn | Workplace safety assistant | Occupational safety rules, OSHA or ILO guides, PPE and hazard-handling manuals | Safety procedures and exposure limits must be quoted exactly from the standard |
+| 18 | surbhikumari524 | Sports rules and regulations assistant | Official rulebooks for 3 sports, such as the MCC Laws of Cricket and the IFAB Laws of the Game | Rule disputes are settled by the exact law and clause number |
+| 19 | jayeshdusane007 | Child immunization schedule assistant | National immunization schedule, WHO vaccine position papers, vaccine FAQs for parents | Schedule, dose-gap, and catch-up answers must match the official chart exactly |
+| 20 | sourabh.kale.sk | School textbook study assistant | Official textbook chapters for one subject and class, plus the syllabus and exemplar problems | A tutor must answer strictly from the prescribed textbook and point to chapter and page |
+| 21 | tomar619s | Disaster preparedness and response assistant | Disaster management authority guidelines for floods, earthquakes, cyclones, and heatwaves | Do's and don'ts differ by hazard and by phase: before, during, and after |
+| 22 | prashantbhopate30 | Public procurement and tender assistant | Procurement manual or financial rules, government e-marketplace seller handbook, 2-3 real tender documents | Eligibility criteria, deposits, deadlines, and evaluation terms are scattered across long tenders |
+| 23 | vijayabandiwar.ai | AI regulation and responsible AI policy assistant | EU AI Act, NIST AI Risk Management Framework, national AI governance guidelines | These are new, long regulatory texts, and risk-tier answers need article citations |
+| 24 | dyash29 | Agile and Scrum process assistant | Scrum Guide, Agile Manifesto and principles, a Kanban guide, one scaling framework guide | Teams ask what the guide actually says about roles, events, and artifacts |
+| 25 | shahsameerwork123 | Import-export trade policy assistant | Foreign trade policy, customs procedure and duty guides, export incentive scheme handbooks | Exporters need the exact procedure, document list, and scheme conditions |
+
+### Previous Batch Assignments (Batch 5)
+
+These use cases are already taken. They are kept here for reference only.
 
 | Student | Assigned Use Case |
 | --- | --- |
@@ -294,6 +344,7 @@ Each student should create their own questions, but these examples show the expe
 
 ## Important Rules
 
+- Build the backend only. Do not spend time on a Streamlit UI or on deployment.
 - Do not submit only prompt changes. You must modify the pipeline.
 - Do not use the same knowledge base as another student.
 - Do not skip evaluation. Evaluation is a core part of this assignment.
